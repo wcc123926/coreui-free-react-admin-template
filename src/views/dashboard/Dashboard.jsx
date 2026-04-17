@@ -154,7 +154,7 @@ const Dashboard = () => {
     <>
       <WidgetsDropdown className="mb-4" />
 
-      <CCard className="mb-4">
+      <CCard className="mb-4 shadow-sm">
         <CCardBody>
           <CRow>
             <CCol sm={5}>
@@ -165,7 +165,7 @@ const Dashboard = () => {
             </CCol>
             <CCol sm={7} className="d-none d-md-block">
               <CButton color="primary" className="float-end">
-                <CIcon icon={cilCloudDownload} /> 导出报告
+                <CIcon icon={cilCloudDownload} /> 导出数据
               </CButton>
               <CButtonGroup className="float-end me-3">
                 {['日', '周', '月', '年'].map((value) => (
@@ -221,7 +221,7 @@ const Dashboard = () => {
 
       <CRow>
         <CCol xs={12} lg={6}>
-          <CCard className="mb-4">
+          <CCard className="mb-4 shadow-sm">
             <CCardHeader>
               <div className="d-flex justify-content-between align-items-center">
                 <span className="fw-medium">销售与订单趋势</span>
@@ -291,7 +291,7 @@ const Dashboard = () => {
         </CCol>
 
         <CCol xs={12} lg={6}>
-          <CCard className="mb-4">
+          <CCard className="mb-4 shadow-sm">
             <CCardHeader>
               <div className="d-flex justify-content-between align-items-center">
                 <span className="fw-medium">用户与流量分析</span>
@@ -344,7 +344,7 @@ const Dashboard = () => {
 
       <CRow>
         <CCol xs>
-          <CCard className="mb-4">
+          <CCard className="mb-4 shadow-sm">
             <CCardHeader>
               <div className="d-flex justify-content-between align-items-center">
                 <span className="fw-medium">最近订单</span>
