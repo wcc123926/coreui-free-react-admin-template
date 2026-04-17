@@ -23,7 +23,6 @@ import CIcon from '@coreui/icons-react'
 import {
   cibGoogle,
   cibFacebook,
-  cibLinkedin,
   cilCloudDownload,
   cilUser,
   cilUserFemale,
@@ -31,6 +30,7 @@ import {
   cilArrowDown,
   cilCart,
   cilHome,
+  cilLinkExternal,
 } from '@coreui/icons'
 
 import avatar1 from 'src/assets/images/avatars/1.jpg'
@@ -72,7 +72,7 @@ const Dashboard = () => {
     { title: '自然搜索', icon: cibGoogle, percent: 56, value: '191,235', change: '+12.5%' },
     { title: '社交媒体', icon: cibFacebook, percent: 15, value: '51,223', change: '+8.3%' },
     { title: '直接访问', icon: cilHome, percent: 11, value: '37,564', change: '-3.2%' },
-    { title: '外部链接', icon: cibLinkedin, percent: 8, value: '27,319', change: '+15.7%' },
+    { title: '外部链接', icon: cilLinkExternal, percent: 8, value: '27,319', change: '+15.7%' },
   ]
 
   const recentOrders = [

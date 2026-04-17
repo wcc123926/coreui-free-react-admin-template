@@ -58,8 +58,8 @@ const WidgetsDropdown = (props) => {
               </CDropdownToggle>
               <CDropdownMenu>
                 <CDropdownItem>查看详情</CDropdownItem>
-                <CDropdownItem>导出报告</CDropdownItem>
-                <CDropdownItem>设置通知</CDropdownItem>
+                <CDropdownItem>导出数据</CDropdownItem>
+                <CDropdownItem>设置提醒</CDropdownItem>
               </CDropdownMenu>
             </CDropdown>
           }
@@ -147,8 +147,8 @@ const WidgetsDropdown = (props) => {
               </CDropdownToggle>
               <CDropdownMenu>
                 <CDropdownItem>查看详情</CDropdownItem>
-                <CDropdownItem>导出报告</CDropdownItem>
-                <CDropdownItem>设置通知</CDropdownItem>
+                <CDropdownItem>导出数据</CDropdownItem>
+                <CDropdownItem>设置提醒</CDropdownItem>
               </CDropdownMenu>
             </CDropdown>
           }
@@ -235,8 +235,8 @@ const WidgetsDropdown = (props) => {
               </CDropdownToggle>
               <CDropdownMenu>
                 <CDropdownItem>查看详情</CDropdownItem>
-                <CDropdownItem>导出报告</CDropdownItem>
-                <CDropdownItem>设置通知</CDropdownItem>
+                <CDropdownItem>导出数据</CDropdownItem>
+                <CDropdownItem>设置提醒</CDropdownItem>
               </CDropdownMenu>
             </CDropdown>
           }
