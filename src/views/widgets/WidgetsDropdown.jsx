@@ -44,23 +44,22 @@ const WidgetsDropdown = (props) => {
           color="primary"
           value={
             <>
-              26K{' '}
+              24,568{' '}
               <span className="fs-6 fw-normal">
                 (-12.4% <CIcon icon={cilArrowBottom} />)
               </span>
             </>
           }
-          title="Users"
+          title="活跃用户"
           action={
             <CDropdown alignment="end">
               <CDropdownToggle color="transparent" caret={false} className="text-white p-0">
                 <CIcon icon={cilOptions} />
               </CDropdownToggle>
               <CDropdownMenu>
-                <CDropdownItem>Action</CDropdownItem>
-                <CDropdownItem>Another action</CDropdownItem>
-                <CDropdownItem>Something else here...</CDropdownItem>
-                <CDropdownItem disabled>Disabled action</CDropdownItem>
+                <CDropdownItem>查看详情</CDropdownItem>
+                <CDropdownItem>导出报告</CDropdownItem>
+                <CDropdownItem>设置通知</CDropdownItem>
               </CDropdownMenu>
             </CDropdown>
           }
@@ -70,14 +69,14 @@ const WidgetsDropdown = (props) => {
               className="mt-3 mx-3"
               style={{ height: '70px' }}
               data={{
-                labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
+                labels: ['1月', '2月', '3月', '4月', '5月', '6月', '7月'],
                 datasets: [
                   {
-                    label: 'My First dataset',
+                    label: '活跃用户',
                     backgroundColor: 'transparent',
                     borderColor: 'rgba(255,255,255,.55)',
                     pointBackgroundColor: getStyle('--cui-primary'),
-                    data: [65, 59, 84, 84, 51, 55, 40],
+                    data: [22500, 24100, 25800, 26200, 25100, 24800, 24568],
                   },
                 ],
               }}
@@ -102,8 +101,8 @@ const WidgetsDropdown = (props) => {
                     },
                   },
                   y: {
-                    min: 30,
-                    max: 89,
+                    min: 20000,
+                    max: 28000,
                     display: false,
                     grid: {
                       display: false,
@@ -134,23 +133,22 @@ const WidgetsDropdown = (props) => {
           color="info"
           value={
             <>
-              $6.200{' '}
+              ¥892,450{' '}
               <span className="fs-6 fw-normal">
                 (40.9% <CIcon icon={cilArrowTop} />)
               </span>
             </>
           }
-          title="Income"
+          title="本月收入"
           action={
             <CDropdown alignment="end">
               <CDropdownToggle color="transparent" caret={false} className="text-white p-0">
                 <CIcon icon={cilOptions} />
               </CDropdownToggle>
               <CDropdownMenu>
-                <CDropdownItem>Action</CDropdownItem>
-                <CDropdownItem>Another action</CDropdownItem>
-                <CDropdownItem>Something else here...</CDropdownItem>
-                <CDropdownItem disabled>Disabled action</CDropdownItem>
+                <CDropdownItem>查看详情</CDropdownItem>
+                <CDropdownItem>导出报告</CDropdownItem>
+                <CDropdownItem>设置通知</CDropdownItem>
               </CDropdownMenu>
             </CDropdown>
           }
@@ -160,14 +158,14 @@ const WidgetsDropdown = (props) => {
               className="mt-3 mx-3"
               style={{ height: '70px' }}
               data={{
-                labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
+                labels: ['1月', '2月', '3月', '4月', '5月', '6月', '7月'],
                 datasets: [
                   {
-                    label: 'My First dataset',
+                    label: '月度收入',
                     backgroundColor: 'transparent',
                     borderColor: 'rgba(255,255,255,.55)',
                     pointBackgroundColor: getStyle('--cui-info'),
-                    data: [1, 18, 9, 17, 34, 22, 11],
+                    data: [450000, 520000, 490000, 580000, 690000, 750000, 892450],
                   },
                 ],
               }}
@@ -192,8 +190,8 @@ const WidgetsDropdown = (props) => {
                     },
                   },
                   y: {
-                    min: -9,
-                    max: 39,
+                    min: 400000,
+                    max: 950000,
                     display: false,
                     grid: {
                       display: false,
@@ -223,23 +221,22 @@ const WidgetsDropdown = (props) => {
           color="warning"
           value={
             <>
-              2.49%{' '}
+              3.87%{' '}
               <span className="fs-6 fw-normal">
-                (84.7% <CIcon icon={cilArrowTop} />)
+                (0.5% <CIcon icon={cilArrowTop} />)
               </span>
             </>
           }
-          title="Conversion Rate"
+          title="转化率"
           action={
             <CDropdown alignment="end">
               <CDropdownToggle color="transparent" caret={false} className="text-white p-0">
                 <CIcon icon={cilOptions} />
               </CDropdownToggle>
               <CDropdownMenu>
-                <CDropdownItem>Action</CDropdownItem>
-                <CDropdownItem>Another action</CDropdownItem>
-                <CDropdownItem>Something else here...</CDropdownItem>
-                <CDropdownItem disabled>Disabled action</CDropdownItem>
+                <CDropdownItem>查看详情</CDropdownItem>
+                <CDropdownItem>导出报告</CDropdownItem>
+                <CDropdownItem>设置通知</CDropdownItem>
               </CDropdownMenu>
             </CDropdown>
           }
@@ -248,13 +245,13 @@ const WidgetsDropdown = (props) => {
               className="mt-3"
               style={{ height: '70px' }}
               data={{
-                labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
+                labels: ['1月', '2月', '3月', '4月', '5月', '6月', '7月'],
                 datasets: [
                   {
-                    label: 'My First dataset',
+                    label: '转化率',
                     backgroundColor: 'rgba(255,255,255,.2)',
                     borderColor: 'rgba(255,255,255,.55)',
-                    data: [78, 81, 80, 45, 34, 12, 40],
+                    data: [2.8, 3.1, 3.2, 3.5, 3.6, 3.7, 3.87],
                     fill: true,
                   },
                 ],
@@ -295,23 +292,22 @@ const WidgetsDropdown = (props) => {
           color="danger"
           value={
             <>
-              44K{' '}
+              3,456{' '}
               <span className="fs-6 fw-normal">
-                (-23.6% <CIcon icon={cilArrowBottom} />)
+                (-5.2% <CIcon icon={cilArrowBottom} />)
               </span>
             </>
           }
-          title="Sessions"
+          title="待处理订单"
           action={
             <CDropdown alignment="end">
               <CDropdownToggle color="transparent" caret={false} className="text-white p-0">
                 <CIcon icon={cilOptions} />
               </CDropdownToggle>
               <CDropdownMenu>
-                <CDropdownItem>Action</CDropdownItem>
-                <CDropdownItem>Another action</CDropdownItem>
-                <CDropdownItem>Something else here...</CDropdownItem>
-                <CDropdownItem disabled>Disabled action</CDropdownItem>
+                <CDropdownItem>查看详情</CDropdownItem>
+                <CDropdownItem>分配订单</CDropdownItem>
+                <CDropdownItem>设置通知</CDropdownItem>
               </CDropdownMenu>
             </CDropdown>
           }
@@ -321,29 +317,20 @@ const WidgetsDropdown = (props) => {
               style={{ height: '70px' }}
               data={{
                 labels: [
-                  'January',
-                  'February',
-                  'March',
-                  'April',
-                  'May',
-                  'June',
-                  'July',
-                  'August',
-                  'September',
-                  'October',
-                  'November',
-                  'December',
-                  'January',
-                  'February',
-                  'March',
-                  'April',
+                  '1月',
+                  '2月',
+                  '3月',
+                  '4月',
+                  '5月',
+                  '6月',
+                  '7月',
                 ],
                 datasets: [
                   {
-                    label: 'My First dataset',
+                    label: '待处理订单',
                     backgroundColor: 'rgba(255,255,255,.2)',
                     borderColor: 'rgba(255,255,255,.55)',
-                    data: [78, 81, 80, 45, 34, 12, 40, 85, 65, 23, 12, 98, 34, 84, 67, 82],
+                    data: [2800, 3100, 3200, 3500, 3800, 3650, 3456],
                     barPercentage: 0.6,
                   },
                 ],

@@ -30,57 +30,55 @@ const MainChart = () => {
       document.documentElement.removeEventListener('ColorSchemeChange', handleColorSchemeChange)
   }, [chartRef])
 
-  const random = (min = 0, max = 100) => Math.floor(Math.random() * (max - min + 1)) + min
-
   return (
     <>
       <CChartLine
         ref={chartRef}
         style={{ height: '300px', marginTop: '40px' }}
         data={{
-          labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
+          labels: ['1月', '2月', '3月', '4月', '5月', '6月', '7月'],
           datasets: [
             {
-              label: 'My First dataset',
+              label: '页面访问量',
               backgroundColor: `rgba(${getStyle('--cui-info-rgb')}, .1)`,
               borderColor: getStyle('--cui-info'),
               pointHoverBackgroundColor: getStyle('--cui-info'),
               borderWidth: 2,
               data: [
-                random(50, 200),
-                random(50, 200),
-                random(50, 200),
-                random(50, 200),
-                random(50, 200),
-                random(50, 200),
-                random(50, 200),
+                65000,
+                78000,
+                82000,
+                91000,
+                105000,
+                112000,
+                125000,
               ],
               fill: true,
             },
             {
-              label: 'My Second dataset',
+              label: '独立访客',
               backgroundColor: 'transparent',
               borderColor: getStyle('--cui-success'),
               pointHoverBackgroundColor: getStyle('--cui-success'),
               borderWidth: 2,
               data: [
-                random(50, 200),
-                random(50, 200),
-                random(50, 200),
-                random(50, 200),
-                random(50, 200),
-                random(50, 200),
-                random(50, 200),
+                45000,
+                52000,
+                58000,
+                63000,
+                71000,
+                76000,
+                82000,
               ],
             },
             {
-              label: 'My Third dataset',
+              label: '目标转化率',
               backgroundColor: 'transparent',
               borderColor: getStyle('--cui-danger'),
               pointHoverBackgroundColor: getStyle('--cui-danger'),
-              borderWidth: 1,
+              borderWidth: 2,
               borderDash: [8, 5],
-              data: [65, 65, 65, 65, 65, 65, 65],
+              data: [70000, 70000, 70000, 70000, 70000, 70000, 70000],
             },
           ],
         }}
@@ -88,8 +86,29 @@ const MainChart = () => {
           maintainAspectRatio: false,
           plugins: {
             legend: {
-              display: false,
+              display: true,
+              position: 'top',
+              labels: {
+                usePointStyle: true,
+                padding: 20,
+              },
             },
+            tooltip: {
+              mode: 'index',
+              intersect: false,
+              callbacks: {
+                label: function (context) {
+                  let label = context.dataset.label || ''
+                  if (label) {
+                    label += ': '
+                  }
+                  if (context.parsed.y !== null) {
+                    label += new Intl.NumberFormat('zh-CN').format(context.parsed.y)
+                  }
+                  return label
+                }
+              }
+            }
           },
           scales: {
             x: {
@@ -109,11 +128,17 @@ const MainChart = () => {
               grid: {
                 color: getStyle('--cui-border-color-translucent'),
               },
-              max: 250,
+              max: 150000,
               ticks: {
                 color: getStyle('--cui-body-color'),
                 maxTicksLimit: 5,
-                stepSize: Math.ceil(250 / 5),
+                stepSize: Math.ceil(150000 / 5),
+                callback: function (value) {
+                  if (value >= 10000) {
+                    return (value / 10000) + '万'
+                  }
+                  return value
+                }
               },
             },
           },
@@ -127,6 +152,10 @@ const MainChart = () => {
               hoverRadius: 4,
               hoverBorderWidth: 3,
             },
+          },
+          interaction: {
+            mode: 'index',
+            intersect: false,
           },
         }}
       />
