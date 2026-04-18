@@ -1,5 +1,4 @@
 import React from 'react'
-import classNames from 'classnames'
 
 import {
   CAvatar,
@@ -19,36 +18,19 @@ import {
   CTableHeaderCell,
   CTableRow,
   CBadge,
-  CWidgetStatsB,
 } from '@coreui/react'
 import CIcon from '@coreui/icons-react'
 import {
-  cibCcAmex,
-  cibCcApplePay,
-  cibCcMastercard,
-  cibCcPaypal,
-  cibCcStripe,
-  cibCcVisa,
   cibGoogle,
   cibFacebook,
   cibLinkedin,
-  cifBr,
-  cifEs,
-  cifFr,
-  cifIn,
-  cifPl,
-  cifUs,
-  cibTwitter,
   cilCloudDownload,
-  cilPeople,
   cilUser,
   cilUserFemale,
   cilArrowUp,
   cilArrowDown,
-  cilChartLine,
-  cilDollar,
-  cilShieldAlt,
   cilCart,
+  cilHome,
 } from '@coreui/icons'
 
 import avatar1 from 'src/assets/images/avatars/1.jpg'
@@ -64,11 +46,11 @@ import MainChart from './MainChart'
 
 const Dashboard = () => {
   const progressExample = [
-    { title: '访问量', value: '12.5万次', percent: 40, color: 'success', change: '+12.3%', trend: 'up' },
-    { title: '独立访客', value: '8.2万次', percent: 20, color: 'info', change: '+8.7%', trend: 'up' },
-    { title: '页面浏览', value: '35.6万次', percent: 60, color: 'warning', change: '+15.2%', trend: 'up' },
-    { title: '新用户注册', value: '3,456人', percent: 80, color: 'danger', change: '+5.4%', trend: 'up' },
-    { title: '平均停留时长', value: '3分25秒', percent: 40.15, color: 'primary', change: '-2.1%', trend: 'down' },
+    { title: '访问量', value: '12.5万次', percent: 75, color: 'success', change: '+12.3%', trend: 'up' },
+    { title: '独立访客', value: '8.2万次', percent: 55, color: 'info', change: '+8.7%', trend: 'up' },
+    { title: '页面浏览', value: '35.6万次', percent: 85, color: 'warning', change: '+15.2%', trend: 'up' },
+    { title: '新用户注册', value: '3,456人', percent: 65, color: 'danger', change: '+5.4%', trend: 'up' },
+    { title: '平均停留时长', value: '3分25秒', percent: 45, color: 'primary', change: '-2.1%', trend: 'down' },
   ]
 
   const weeklySalesData = [
@@ -89,7 +71,7 @@ const Dashboard = () => {
   const trafficSources = [
     { title: '自然搜索', icon: cibGoogle, percent: 56, value: '191,235', change: '+12.5%' },
     { title: '社交媒体', icon: cibFacebook, percent: 15, value: '51,223', change: '+8.3%' },
-    { title: '直接访问', icon: cibTwitter, percent: 11, value: '37,564', change: '-3.2%' },
+    { title: '直接访问', icon: cilHome, percent: 11, value: '37,564', change: '-3.2%' },
     { title: '外部链接', icon: cibLinkedin, percent: 8, value: '27,319', change: '+15.7%' },
   ]
 
@@ -168,43 +150,9 @@ const Dashboard = () => {
     },
   ]
 
-  const quickStats = [
-    { title: '今日成交', value: '¥85,640', icon: cilDollar, color: 'primary', change: '+12.5%', trend: 'up' },
-    { title: '今日订单', value: '328单', icon: cilCart, color: 'success', change: '+8.3%', trend: 'up' },
-    { title: '活跃用户', value: '2,456人', icon: cilPeople, color: 'info', change: '-2.1%', trend: 'down' },
-    { title: '转化率', value: '4.2%', icon: cilChartLine, color: 'warning', change: '+0.5%', trend: 'up' },
-  ]
-
   return (
     <>
       <WidgetsDropdown className="mb-4" />
-      
-      <CRow xs={{ gutter: 4 }} className="mb-4">
-        {quickStats.map((item, index) => (
-          <CCol sm={6} xl={3} key={index}>
-            <CWidgetStatsB
-              value={item.value}
-              title={item.title}
-              color={item.color}
-              inverse
-              progress={{ value: 75 + index * 5 }}
-              className="text-white"
-            >
-              <div className="d-flex justify-content-between align-items-center">
-                <CIcon icon={item.icon} width={36} />
-                <div className="d-flex align-items-center">
-                  <CIcon 
-                    icon={item.trend === 'up' ? cilArrowUp : cilArrowDown} 
-                    className={`me-1 ${item.trend === 'up' ? 'text-white' : 'text-white'}`}
-                    width={16}
-                  />
-                  <span className="small">{item.change}</span>
-                </div>
-              </div>
-            </CWidgetStatsB>
-          </CCol>
-        ))}
-      </CRow>
 
       <CCard className="mb-4">
         <CCardBody>
@@ -245,16 +193,16 @@ const Dashboard = () => {
           >
             {progressExample.map((item, index, items) => (
               <CCol
-                className={classNames({
-                  'd-none d-xl-block': index + 1 === items.length,
-                })}
+                className={
+                  index + 1 === items.length ? 'd-none d-xl-block' : ''
+                }
                 key={index}
               >
                 <div className="text-body-secondary fw-medium">{item.title}</div>
                 <div className="fw-semibold text-truncate mb-1">
-                  {item.value} 
-                  <CIcon 
-                    icon={item.trend === 'up' ? cilArrowUp : cilArrowDown} 
+                  {item.value}
+                  <CIcon
+                    icon={item.trend === 'up' ? cilArrowUp : cilArrowDown}
                     className={`ms-2 ${item.trend === 'up' ? 'text-success' : 'text-danger'}`}
                     width={14}
                   />
@@ -306,10 +254,10 @@ const Dashboard = () => {
               <hr className="mt-4 mb-3" />
               
               {weeklySalesData.map((item, index) => {
-                const maxValue = Math.max(...weeklySalesData.map(d => d.value1));
-                const maxValue2 = Math.max(...weeklySalesData.map(d => d.value2));
-                const percent1 = (item.value1 / maxValue) * 100;
-                const percent2 = (item.value2 / maxValue2) * 100;
+                const maxValue = Math.max(...weeklySalesData.map(d => d.value1))
+                const maxValue2 = Math.max(...weeklySalesData.map(d => d.value2))
+                const percent1 = (item.value1 / maxValue) * 100
+                const percent2 = (item.value2 / maxValue2) * 100
                 
                 return (
                   <div className="progress-group mb-3" key={index}>
@@ -325,7 +273,7 @@ const Dashboard = () => {
                       <CProgress thin color="success" value={percent2} />
                     </div>
                   </div>
-                );
+                )
               })}
               
               <div className="mt-4 d-flex justify-content-center gap-4">
@@ -346,36 +294,11 @@ const Dashboard = () => {
           <CCard className="mb-4">
             <CCardHeader>
               <div className="d-flex justify-content-between align-items-center">
-                <span className="fw-medium">用户分析</span>
+                <span className="fw-medium">用户与流量分析</span>
                 <CBadge color="success">实时</CBadge>
               </div>
             </CCardHeader>
             <CCardBody>
-              <CRow>
-                <CCol xs={6}>
-                  <div className="border-start border-start-4 border-start-warning py-2 px-3">
-                    <div className="text-body-secondary text-truncate small">总用户数</div>
-                    <div className="fs-5 fw-semibold">24,568</div>
-                    <div className="small text-success">
-                      <CIcon icon={cilArrowUp} width={12} className="me-1" />
-                      +12% 月增长
-                    </div>
-                  </div>
-                </CCol>
-                <CCol xs={6}>
-                  <div className="border-start border-start-4 border-start-danger py-2 px-3">
-                    <div className="text-body-secondary text-truncate small">活跃用户</div>
-                    <div className="fs-5 fw-semibold">18,420</div>
-                    <div className="small text-danger">
-                      <CIcon icon={cilArrowDown} width={12} className="me-1" />
-                      -3.2% 较上月
-                    </div>
-                  </div>
-                </CCol>
-              </CRow>
-
-              <hr className="mt-4 mb-3" />
-
               <h6 className="text-body-secondary mb-3">用户性别分布</h6>
               {userDemographics.map((item, index) => (
                 <div className="progress-group mb-3" key={index}>
@@ -395,7 +318,7 @@ const Dashboard = () => {
 
               <h6 className="text-body-secondary mb-3">流量来源分布</h6>
               {trafficSources.map((item, index) => {
-                const isPositive = item.change.startsWith('+');
+                const isPositive = item.change.startsWith('+')
                 return (
                   <div className="progress-group mb-3" key={index}>
                     <div className="progress-group-header">
@@ -412,7 +335,7 @@ const Dashboard = () => {
                       <CProgress thin color="success" value={item.percent} height={8} />
                     </div>
                   </div>
-                );
+                )
               })}
             </CCardBody>
           </CCard>
@@ -430,7 +353,7 @@ const Dashboard = () => {
             </CCardHeader>
             <CCardBody>
               <CTable align="middle" className="mb-0" hover responsive>
-                <CTableHead className="text-nowrap bg-body-tertiary">
+                <CTableHead className="text-nowrap">
                   <CTableRow>
                     <CTableHeaderCell className="text-center">
                       <CIcon icon={cilCart} />
@@ -455,7 +378,16 @@ const Dashboard = () => {
                       <CTableDataCell>
                         <div>{item.customer.name}</div>
                         <div className="small text-body-secondary">
-                          <CBadge color={item.customer.status === 'VIP' ? 'warning' : item.customer.status === '新用户' ? 'info' : 'secondary'}>
+                          <CBadge 
+                            color={
+                              item.customer.status === 'VIP' 
+                                ? 'warning' 
+                                : item.customer.status === '新用户' 
+                                  ? 'info' 
+                                  : 'secondary'
+                            }
+                            pill
+                          >
                             {item.customer.status}
                           </CBadge>
                         </div>
@@ -470,7 +402,6 @@ const Dashboard = () => {
                         <CBadge color={item.statusColor}>{item.status}</CBadge>
                       </CTableDataCell>
                       <CTableDataCell>
-                        <div className="small text-body-secondary text-nowrap">下单时间</div>
                         <div className="fw-medium text-nowrap">{item.time}</div>
                       </CTableDataCell>
                     </CTableRow>
